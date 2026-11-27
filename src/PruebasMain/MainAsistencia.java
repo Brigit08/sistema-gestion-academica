@@ -59,12 +59,6 @@ public class MainAsistencia {
             System.out.println("No se encontró el registro con ID 2");
         }
 
-        // Búsqueda por fecha
-        System.out.println("\n--- Buscar fecha 2026-11-20 ---");
-        for (RegistroAsistencia r : controlador.buscarPorFecha("2026-11-20")) {
-            imprimirRegistro(r);
-        }
-
         // Actualiza asistencia
         System.out.println("\n--- Actualizar estado ID 2 ---");
         boolean actualizado = controlador.actualizarEstado(2, "PRESENTE");
