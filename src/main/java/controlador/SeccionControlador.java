@@ -1,7 +1,8 @@
 package controlador;
-import modelo.Seccion;
+
 import java.util.ArrayList;
 import java.util.List;
+import modelo.Seccion;
 
 public class SeccionControlador {
 
@@ -15,14 +16,17 @@ public class SeccionControlador {
     }
 
     public String registrarSeccion(int id, int idCurso, int idPeriodo,
-                                  int idDocente, String codigo, int cupoMaximo) {
-
+                                   int idDocente, String codigo, int cupoMaximo) {
         if (buscarSeccion(id) != null) {
             return "La sección ya existe.";
         }
 
         if (cupoMaximo <= 0) {
             return "El cupo debe ser mayor que cero.";
+        }
+
+        if (codigo == null || codigo.isBlank()) {
+            return "El código de sección es obligatorio.";
         }
 
         Seccion seccion = new Seccion(
