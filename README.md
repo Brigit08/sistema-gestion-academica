@@ -1,32 +1,71 @@
 # Sistema de Gestión Académica Universitaria
 
-Proyecto del curso de Ingeniería de Software (docente: Omar Sulca), Grupo 6 - Universidad de Huánuco (UDH), P.A.P. Ingeniería de Sistemas e Informática, 2026-II.
+Proyecto del curso de Ingeniería de Software (docente: Omar Sulca), Grupo 6 — Universidad de Huánuco (UDH), P.A.P. Ingeniería de Sistemas e Informática, 2026-II.
 
 ## Descripción
-Sistema de gestión académica universitaria que permite:
-- Matrícula de estudiantes, con validación de prerrequisitos y cruces de horario.
-- Control de cupos por sección (sin sobrepasar el cupo, incluso con miles de matrículas simultáneas).
-- Registro de notas y asistencia.
-- Emisión de constancias y reportes.
-- Reglas académicas configurables por facultad.
-- Historial auditable de todo cambio en las notas.
 
-## Hito 1
-Estructura principal del proyecto (clases y vistas, sin persistencia). Los archivos están vacíos a propósito: solo se definió la estructura.
+Aplicación de escritorio en Java (Swing) para gestionar la matrícula universitaria: valida prerrequisitos y cruces de horario, controla los cupos por sección, registra notas y asistencia, emite constancias y reportes, aplica reglas académicas configurables por facultad y conserva un historial auditable de cada cambio de nota.
 
-## Estructura (patrón MVC)
-- `model/`: clases del dominio.
-- `view/`: vistas de la interfaz.
-- `controller/`: controladores que conectan vistas y modelo.
-- `service/`: reglas de negocio (prerrequisitos, horarios, cupos, auditoría).
-- `util/` y `exception/`: apoyo y excepciones propias.
-- `src/docs`: documentación y diagramas.
+## Estructura
 
-## Ramas
-- `main`: rama principal.
-- Una rama secundaria por integrante, con su nombre (`brigit`, `vanessa`, `angelo`, `josep`, `benji`).
+El código sigue una arquitectura por capas, con paquetes y carpetas equivalentes:
+
+```
+src/main/java/
+├── principal/     punto de entrada de la aplicación
+├── modelo/        entidades del dominio (Estudiante, Curso, Seccion, Matricula, Nota, ...)
+├── vista/         ventanas Swing (Inicio, RegistroEstudiantes, MatriculaEstudiante, ...)
+├── controlador/   coordinan las vistas con los servicios y comparten el estado
+├── servicio/      reglas de negocio (cupos, prerrequisitos, horarios, auditoría, reportes)
+└── util/          inicialización y configuración de la base de datos
+src/test/java/pruebas/   programa de prueba del registro de asistencia
+docs/                    requisitos, modelo de clases, reglas, diagramas e informes
+lib/                     dependencias (MySQL Connector/J)
+```
+
+`SistemaAcademico` es el punto único de acceso a los controladores: todas las ventanas comparten la misma información en memoria.
+
+## Compilación y ejecución
+
+Requiere JDK 17 o superior (se probó con JDK 21).
+
+```bat
+compilar.bat
+ejecutar.bat
+```
+
+También se puede compilar manualmente:
+
+```bat
+javac -encoding UTF-8 -cp "lib\*" -d out @sources.txt
+java -cp "out;lib\*" principal.Main
+```
+
+## Base de datos
+
+Al iniciar, el sistema crea la base de datos `gestion_academica_udh` y sus tablas en MySQL/MariaDB. Los datos de conexión se pueden cambiar sin editar el código:
+
+```bat
+java -Ddb.host=jdbc:mysql://localhost:3306/ -Ddb.name=gestion_academica_udh -Ddb.user=root -Ddb.password=clave -cp "out;lib\*" principal.Main
+```
+
+Usuario de demostración: `admin` / `admin123`.
+
+## Cobertura de requisitos
+
+| Requisito | Implementación |
+|---|---|
+| Matrícula con prerrequisitos y cruce de horario | `MatriculaControlador`, `ValidadorPrerrequisitos`, `ValidadorCruceHorario` |
+| Cupos por sección sin sobrepasarlos | `ControlCupos` (operación atómica y sincronizada) y restricción `CHECK` en la tabla `secciones` |
+| Registro de notas y asistencia | `RegistroNotas`, `NotaControlador`, `VentanaRegistroAsistencia`, `AsistenciaControlador` |
+| Constancias y reportes | `GeneradorConstancias`, `GeneradorReportes` y sus ventanas |
+| Reglas configurables por facultad | `MotorReglasAcademicas`, `ReglaAcademicaControlador` |
+| Historial auditable de notas | `AuditoriaNotas` e `HistorialNota`; todo cambio guarda usuario, motivo, valor anterior y fecha |
+
+Para el escenario de miles de matrículas simultáneas, la reserva de cupo es una única operación sincronizada (`reservarCupo`): verificar y aumentar el contador ocurre sin interrupciones, y la base de datos impide superar `capacidad_maxima`.
 
 ## Integrantes
+
 | Integrante | Rama |
 |---|---|
 | Brigit Gallardo Torres (representante) | `brigit` |
