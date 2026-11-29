@@ -9,6 +9,7 @@ import modelo.Seccion;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * Arma los reportes académicos a partir de la información del sistema.
@@ -50,7 +51,7 @@ public class GeneradorReportes {
                 double promedio = pesos == 0 ? 0 : suma / pesos;
 
                 filas.add(String.join("|", nombreCurso, codigoSeccion,
-                        String.format("%.2f", promedio)));
+                        String.format(Locale.ROOT, "%.2f", promedio)));
             }
         }
         return filas;

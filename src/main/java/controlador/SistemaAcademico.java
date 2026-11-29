@@ -169,6 +169,10 @@ public class SistemaAcademico {
         return asistencias;
     }
 
+    public List<Prerrequisito> getPrerrequisitos() {
+        return prerrequisitos;
+    }
+
     public List<ReglaAcademica> getReglas() {
         return reglas;
     }

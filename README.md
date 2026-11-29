@@ -18,7 +18,7 @@ src/main/java/
 ├── controlador/   coordinan las vistas con los servicios y comparten el estado
 ├── servicio/      reglas de negocio (cupos, prerrequisitos, horarios, auditoría, reportes)
 └── util/          inicialización y configuración de la base de datos
-src/test/java/pruebas/   programa de prueba del registro de asistencia
+src/test/java/pruebas/   pruebas funcionales del sistema
 docs/                    requisitos, modelo de clases, reglas, diagramas e informes
 lib/                     dependencias (MySQL Connector/J)
 ```
@@ -34,12 +34,24 @@ compilar.bat
 ejecutar.bat
 ```
 
-También se puede compilar manualmente:
+También se puede compilar manualmente desde una terminal:
 
 ```bat
+dir /s /b src\*.java > sources.txt
 javac -encoding UTF-8 -cp "lib\*" -d out @sources.txt
+del sources.txt
 java -cp "out;lib\*" principal.Main
 ```
+
+### Prueba automática
+
+Con el proyecto ya compilado, ejecuta las 47 verificaciones de login, estudiantes, cursos, secciones, matrícula, cupos, prerrequisitos, horarios, notas, auditoría, reglas, asistencia, constancias y reportes:
+
+```bat
+java -cp "out;lib\*" pruebas.PruebaSistema
+```
+
+Si MySQL no está activo, la interfaz gráfica abre igual y solo muestra un aviso en consola; la prueba automática no necesita base de datos.
 
 ## Base de datos
 
